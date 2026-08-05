@@ -1,0 +1,152 @@
+
+Да. Если у тебя есть доступ к исходному коду игры или возможность делать моды, то графический движок и оптимизацию можно заметно улучшить. Но есть ограничения.
+
+Если игра закрыта (как Kenshi):
+
+нельзя полностью переписать движок;
+можно писать моды и сторонние программы, которые улучшают производительность.
+
+Что реально можно сделать кодом:
+
+LOD (уровни детализации) — дальние объекты использовать в упрощённом виде.
+Occlusion Culling — не рисовать объекты, которые закрыты стенами или горами.
+Batching — объединять множество мелких объектов в один вызов отрисовки.
+Асинхронная загрузка мира и текстур.
+Оптимизация ИИ — обновлять далёких NPC реже.
+Многопоточность — вынести ИИ, физику и расчёты на отдельные потоки.
+Оптимизация памяти — уменьшить количество лишних выделений памяти.
+Кэширование результатов вычислений.
+
+Если бы был доступ к движку, можно было бы добавить:
+
+поддержку Vulkan или DirectX 12;
+современные технологии вроде FSR, DLSS, генерации кадров;
+улучшенное освещение и тени;
+потоковую подгрузку мира.
+
+Для Kenshi особенно полезны:
+
+уменьшение нагрузки от большого количества NPC;
+оптимизация поиска пути (pathfinding);
+потоковая загрузка чанков;
+улучшение работы с памятью, чтобы снизить микрофризы.
+
+Учитывая, что ты раньше рассказывал об идее собственного игрового движка и интересовался оптимизацией игр, многие из этих технологий можно сначала реализовать в своём проекте, а затем применять как основу для модификаций других игр.
+
+
+https://chatgpt.com/c/6a724371-1db4-83ed-8e64-5613853e742b
+
+https://www.playground.ru/kenshi/file
+
+
+
+Если же речь о Kenshi, то создать файл AI_Update.cpp недостаточно. Игра не знает о существовании этого файла и не будет его использовать, потому что её исходный код закрыт. Такой код можно подключить только при разработке собственной 
+игры или при глубокой модификации игры через реверс-инжиниринг.
+
+
+AI_Update
+
+class AIManager
+{
+public:
+    void AI_Update(float deltaTime);
+};
+#include "AIManager.h"
+
+void AIManager::AI_Update(float deltaTime)
+{
+    // NPC
+}
+std::thread loader([]()
+{
+    LoadTextures();
+    LoadModels();
+});
+loader.detach();
+if (distanceToNextZone < 500)
+{
+    PreloadZone(nextZone);
+}
+if(Cache.Exists(file))
+    return Cache.Get(file);
+
+auto texture = LoadTexture(file);
+Cache.Add(file, texture);
+for(auto& chunk : World)
+{
+    if(chunk.Distance(player) < 800)
+        chunk.Load();
+    else
+        chunk.Unload();
+}
+LoadQueue.Push("house.mesh");
+LoadQueue.Push("tree.mesh");
+LoadQueue.Push("npc.data");
+for(int i = 0; i < 3; i++)
+{
+    LoadNextResource();
+}
+NPC* npc = NPCPool.Get();
+void LogError(const std::string& message)
+{
+    std::ofstream log("error.log", std::ios::app);
+    log << message << std::endl;
+}
+if (player == nullptr)
+{
+    LogError("Player is null");
+    return;
+}
+try
+{
+    LoadGame();
+}
+catch (...)
+{
+    LogError("LoadGame failed");
+}
+if (!FileExists(texture))
+{
+    texture = "default.png";
+}
+#ifdef DEBUG
+DrawFPS();
+ShowMemoryUsage();
+#endif
+ResourceManager::RemoveUnused();
+if (!npc.IsValid())
+{
+    npc.Reset();
+}
+ErrorManager
+DebugManager
+CrashGuard
+StabilityManager
+}
+
+
+
+
+
+
+
+while (gameRunning)
+{
+    AIManager.AI_Update(deltaTime);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
